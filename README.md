@@ -1,4 +1,4 @@
-# platt-scaling-calibration
+# Calibrating binary classifiers with Platt scaling
 
 A minimal, runnable demonstration of Platt scaling — one of the simplest
 techniques for calibrating binary classifiers.
@@ -19,7 +19,7 @@ raw numbers you allocate resources badly.
    margins rather than probabilities).
 2. Score a held-out calibration/validation set with the frozen model.
 3. Fit a one-dimensional logistic regression that maps `score -> P(y=1)`,
-   i.e. learn `sigma(a * score + b)`.
+   which maps raw score $`s`$ to probability $`\sigma(as+b)`$.
 4. At inference time, pass every new raw score through that tiny logistic
    model to get a calibrated probability.
 
@@ -39,21 +39,7 @@ fit to whatever score-outcome pairs it sees.
 
 ## Architecture / data flow
 
-```mermaid
-flowchart LR
-    D[synthetic dataset] --> TR[train split]
-    D --> CA[calibration split]
-    D --> TE[test split]
-    TR --> M[RBF SVM]
-    M -->|"decision_function"| SC[raw margins on calibration split]
-    CA --> SC
-    SC --> P["PlattScaler: sigma(a*s + b)"]
-    M -->|raw margins| TE2[test margins]
-    TE --> TE2
-    TE2 -->|naive sigmoid| E[ECE / Brier / reliability diagram]
-    TE2 -->|through PlattScaler| E
-    E --> OUT[calibration_curves.png]
-```
+![Calibrating binary classifiers with Platt scaling · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
