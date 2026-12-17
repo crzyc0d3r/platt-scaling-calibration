@@ -18,8 +18,8 @@ raw numbers you allocate resources badly.
 1. Train your model as usual (here: an RBF-kernel SVM, which emits raw
    margins rather than probabilities).
 2. Score a held-out calibration/validation set with the frozen model.
-3. Fit a one-dimensional logistic regression that maps `score -> P(y=1)`,
-   which maps raw score $`s`$ to probability $`\sigma(as+b)`$.
+3. Fit a one-dimensional logistic regression to the raw score $`s`$.
+   Its calibrated probability is $`P(y=1\mid s)=\sigma(as+b)`$.
 4. At inference time, pass every new raw score through that tiny logistic
    model to get a calibrated probability.
 
